@@ -5,7 +5,7 @@ defaults:
     working-directory: Fluidity-iPhone18ProMax-24A446
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
       - run: xcodebuild -version
