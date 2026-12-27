@@ -1,0 +1,26 @@
+name: Build IPA
+on: workflow_dispatch
+defaults:
+  run:
+    working-directory: Fluidity-iPhone18ProMax-24A446
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version
+      - name: Build
+        run: |
+          xcodebuild -project Fluidity.xcodeproj -target Fluidity -configuration Release \
+            -sdk iphoneos CONFIGURATION_BUILD_DIR="$PWD/build/Release-iphoneos" \
+            ARCHS=arm64e ONLY_ACTIVE_ARCH=NO CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="-" DEVELOPMENT_TEAM="" PROVISIONING_PROFILE_SPECIFIER="" build
+      - name: Package
+        run: |
+          mkdir -p dist/Payload
+          cp -R build/Release-iphoneos/Fluidity.app dist/Payload/
+          cd dist && zip -qry Fluidity-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fluidity-ipa
+          path: Fluidity-iPhone18ProMax-24A446/dist/Fluidity-unsigned.ipa
