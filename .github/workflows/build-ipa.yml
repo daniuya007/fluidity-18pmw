@@ -5,7 +5,7 @@ defaults:
     working-directory: Fluidity-iPhone18ProMax-24A446
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - run: xcodebuild -version
@@ -13,8 +13,9 @@ jobs:
         run: |
           xcodebuild -project Fluidity.xcodeproj -target Fluidity -configuration Release \
             -sdk iphoneos CONFIGURATION_BUILD_DIR="$PWD/build/Release-iphoneos" \
-            ARCHS=arm64e ONLY_ACTIVE_ARCH=NO CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY="-" DEVELOPMENT_TEAM="" PROVISIONING_PROFILE_SPECIFIER="" build
+            ARCHS=arm64e ONLY_ACTIVE_ARCH=NO IPHONEOS_DEPLOYMENT_TARGET=26.0 \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="-" DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER="" build
       - name: Package
         run: |
           mkdir -p dist/Payload
